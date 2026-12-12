@@ -104,7 +104,7 @@ body {
   padding: 16px 20px 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
 }
 
@@ -175,7 +175,7 @@ body {
   max-width: 780px;
   width: 100%;
   margin: 0 auto;
-  padding: 12px 20px 56px;
+  padding: 28px 20px 56px;
   flex: 1;
 }
 
@@ -366,27 +366,33 @@ body {
 .oven-icon-wrap {
   position: relative;
   display: inline-block;
+  margin-top: 4px;
   margin-bottom: 6px;
 }
 
-.oven-emoji {
-  font-size: 3.3rem;
-  display: inline-block;
-  filter: drop-shadow(0 6px 10px rgba(179, 115, 34, 0.25));
+.oven-banitsa-img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  border-radius: 50%;
+  user-select: none;
 }
 
 .steam {
   position: absolute;
-  top: -14px;
-  font-size: 1.35rem;
+  top: -4px;
+  font-size: 1.55rem;
   color: var(--crust-gold);
   opacity: 0;
+  pointer-events: none;
   animation: riseSteam 2.6s ease-in-out infinite;
 }
 
-.s1 { left: 8px; animation-delay: 0s; }
-.s2 { left: 24px; animation-delay: 0.8s; }
-.s3 { left: 40px; animation-delay: 1.6s; }
+.s1 { left: 46px; animation-delay: 0s; }
+.s2 { left: 74px; animation-delay: 0.8s; }
+.s3 { left: 102px; animation-delay: 1.6s; }
 
 @keyframes riseSteam {
   0% { transform: translateY(6px) scale(0.9); opacity: 0; }
@@ -796,16 +802,18 @@ body {
   background: var(--surface-tint);
   color: var(--ink);
   font-size: 1rem;
+  line-height: 1;
+  padding: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s, transform 0.15s;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .modal-close:hover {
   background: #f5dfb8;
-  transform: rotate(90deg);
+  border-color: var(--crust-gold);
 }
 
 .modal-heading {

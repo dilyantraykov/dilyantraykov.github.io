@@ -153,12 +153,14 @@ export class MidnightGate {
     const isUnlocked = mode === 'unlocked';
     this.els.lockedView.classList.toggle('hidden', isUnlocked);
     this.els.unlockedView.classList.toggle('hidden', !isUnlocked);
-    this.els.topSubmitBtn.classList.toggle('hidden', !isUnlocked);
+    if (this.els.topSubmitBtn) {
+      this.els.topSubmitBtn.classList.toggle('hidden', !isUnlocked);
+    }
 
     if (this.els.heroSubtitle) {
       this.els.heroSubtitle.textContent = isUnlocked
-        ? 'Завърти тавата, дръпни парче и виж каква дребна катастрофа те чака през новата година.'
-        : 'Подпъхни своето коварно пожелание в баницата преди полунощ на 31 декември!';
+        ? 'Завърти тавата, дръпни парче и виж какви некъсмети те чакат през новата година.'
+        : 'Подпъхни своят некъсмет в баницата преди полунощ на 31 декември!';
     }
   }
 }

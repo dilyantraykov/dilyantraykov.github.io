@@ -24,30 +24,12 @@
     <span class="ornament o6">✦</span>
   </div>
 
-  <!-- Top utility header -->
-  <header class="top-bar">
-    <a class="brand-link" href="../" title="Към dtraykov.me">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>dtraykov.me</span>
-    </a>
-
-    <div class="top-actions">
-      <button id="open-submit-modal-btn" class="btn btn-ghost btn-sm hidden" type="button">
-        <span aria-hidden="true">✍️</span>
-        <span>Предложи некъсмет</span>
-      </button>
-      <button id="sound-toggle-btn" class="icon-btn" type="button" aria-label="Включи или изключи звука" aria-pressed="false" title="Звук">
-        <span id="sound-icon" aria-hidden="true">🔊</span>
-      </button>
-    </div>
-  </header>
-
   <main class="container">
     <!-- Hero title -->
     <section class="hero">
       <div class="festive-badge">
         <span aria-hidden="true">🌿</span>
-        <span>Новогодишна традиция с обратен знак</span>
+        <span>Любимата Ви Новогодишна нетрадиция</span>
         <span aria-hidden="true">🌿</span>
       </div>
       <h1 class="hero-title">
@@ -65,15 +47,21 @@
     <section id="locked-view" class="locked-view hidden" aria-live="polite">
       <div class="oven-card">
         <div class="oven-header">
-          <div class="oven-icon-wrap" aria-hidden="true">
-            <span class="steam s1">~</span>
-            <span class="steam s2">~</span>
-            <span class="steam s3">~</span>
-            <span class="oven-emoji">🥧</span>
+          <div class="oven-icon-wrap">
+            <span class="steam s1" aria-hidden="true">~</span>
+            <span class="steam s2" aria-hidden="true">~</span>
+            <span class="steam s3" aria-hidden="true">~</span>
+            <img
+              class="oven-banitsa-img"
+              src="./images/banitsa-oven.jpg"
+              alt="Топла вита баница в тава с дряново клонче и късметче"
+              width="160"
+              height="160"
+            />
           </div>
           <h2 class="oven-title">Баницата още се пече!</h2>
           <p class="oven-desc">
-            Тавата излиза от фурната точно в <strong>00:00 ч. на 1 януари</strong> (българско време).
+            Тавата излиза от фурната точно в <strong>00:00 ч. на 1 януари</strong>.
             Дотогава можеш да подпъхнеш своите зли пожелания вътре!
           </p>
         </div>
@@ -110,7 +98,7 @@
       <div class="card submit-inline-card">
         <h3 class="card-title">✍️ Подпъхни НЕкъсмет в баницата</h3>
         <p class="card-hint">
-          Всяко предложение минава през бързо одобрение, преди да влезе в тавата за полунощ.
+          Всяко предложение минава през одобрение, преди да влезе в тавата за полунощ. Така че внимавайте какви глупости пишете, да не ви линчуваме!
         </p>
         <form id="inline-submit-form" class="submit-form" novalidate>
           <!-- Honeypot field for bots -->
@@ -126,7 +114,7 @@
               name="text"
               rows="3"
               maxlength="220"
-              placeholder="Напр.: Ще ти падне филийката с лютеница винаги с намазаното надолу..."
+              placeholder="Например: Ще ти пада филийката с лютеница винаги с намазаното надолу..."
               required
             ></textarea>
             <div class="field-meta">
@@ -190,13 +178,6 @@
         </div>
       </div>
 
-      <!-- Bottom CTA to suggest a new fortune -->
-      <div class="suggest-strip">
-        <p>Имаш още по-коварна идея за некъсмет?</p>
-        <button id="bottom-submit-btn" class="btn btn-outline" type="button">
-          ✍️ Предложи свой некъсмет
-        </button>
-      </div>
     </section>
   </main>
 
@@ -256,7 +237,7 @@
   <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
     <div class="modal-dialog share-dialog">
       <button class="modal-close" type="button" data-close-modal="share-modal" aria-label="Затвори">✕</button>
-      <h2 id="share-modal-title" class="modal-heading">Готово за Viber / Story!</h2>
+      <h2 id="share-modal-title" class="modal-heading">Готово за стори!</h2>
 
       <div class="share-preview-frame">
         <img id="share-card-img" alt="Картичка с твоя некъсмет" />
@@ -272,58 +253,6 @@
           <span>Изтегли PNG</span>
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       SUGGESTION MODAL (Used after midnight)
-       ========================================================= -->
-  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
-    <div class="modal-dialog submit-dialog">
-      <button class="modal-close" type="button" data-close-modal="submit-modal" aria-label="Затвори">✕</button>
-      <h2 id="submit-modal-title" class="modal-heading">✍️ Предложи НЕкъсмет</h2>
-      <p class="modal-subtext">След одобрение ще бъде добавен в баницата за всички!</p>
-
-      <form id="modal-submit-form" class="submit-form" novalidate>
-        <div class="hp-field" aria-hidden="true">
-          <label for="modal-website">Уебсайт</label>
-          <input type="text" id="modal-website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-
-        <div class="field-group">
-          <label for="modal-fortune-text">Твоят некъсмет <span class="req">*</span></label>
-          <textarea
-            id="modal-fortune-text"
-            name="text"
-            rows="3"
-            maxlength="220"
-            placeholder="Напр.: Всичките ти пратки ще пристигат точно 5 минути след като излезеш..."
-            required
-          ></textarea>
-          <div class="field-meta">
-            <span class="field-tip">Между 10 и 220 символа</span>
-            <span class="char-counter" data-for="modal-fortune-text">0 / 220</span>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label for="modal-fortune-author">Предложено от <span class="opt">(по желание)</span></label>
-          <input
-            type="text"
-            id="modal-fortune-author"
-            name="author"
-            maxlength="40"
-            placeholder="Твоето име или прякор"
-          />
-        </div>
-
-        <div class="form-feedback hidden" role="status" aria-live="polite"></div>
-
-        <button type="submit" class="btn btn-primary btn-full">
-          <span>Изпрати предложението</span>
-          <span aria-hidden="true">🥐</span>
-        </button>
-      </form>
     </div>
   </div>
 

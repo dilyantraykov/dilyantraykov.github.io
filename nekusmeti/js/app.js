@@ -122,9 +122,13 @@ class App {
     this.els.downloadCardBtn.addEventListener('click', () => this._downloadShareCard());
     this.els.nativeShareBtn.addEventListener('click', () => this._nativeShareCard());
 
-    // Submit modal openers
-    this.els.openSubmitModalBtn.addEventListener('click', () => this._openModal('submit-modal'));
-    this.els.bottomSubmitBtn.addEventListener('click', () => this._openModal('submit-modal'));
+    // Submit modal openers (if present)
+    if (this.els.openSubmitModalBtn) {
+      this.els.openSubmitModalBtn.addEventListener('click', () => this._openModal('submit-modal'));
+    }
+    if (this.els.bottomSubmitBtn) {
+      this.els.bottomSubmitBtn.addEventListener('click', () => this._openModal('submit-modal'));
+    }
 
     // Start pre-midnight countdown gate
     const gate = new MidnightGate({
@@ -324,6 +328,8 @@ class App {
   }
 
   _initSoundToggle() {
+    if (!this.els.soundToggleBtn || !this.els.soundIcon) return;
+
     const syncIcon = () => {
       const muted = sound.isMuted();
       this.els.soundIcon.textContent = muted ? '🔇' : '🔊';

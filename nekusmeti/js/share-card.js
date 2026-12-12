@@ -35,9 +35,34 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
-function drawMiniBanitsa(ctx, cx, cy, r) {
-  // Tray rim
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function drawMiniBanitsa(ctx, cx, cy, r, banitsaImg) {
   ctx.save();
+  if (banitsaImg) {
+    ctx.shadowColor = 'rgba(58, 35, 24, 0.25)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 14, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+
+    // Scale image slightly so the circular pan fills the clipped circle edge-to-edge
+    const drawSize = (r + 14) * 2.28;
+    ctx.drawImage(banitsaImg, cx - drawSize / 2, cy - drawSize / 2, drawSize, drawSize);
+    ctx.restore();
+    return;
+  }
+
+  // Fallback procedural banitsa if image fails to load
   ctx.beginPath();
   ctx.arc(cx, cy, r + 14, 0, Math.PI * 2);
   ctx.fillStyle = '#4e392e';
@@ -46,7 +71,6 @@ function drawMiniBanitsa(ctx, cx, cy, r) {
   ctx.strokeStyle = '#2a1c15';
   ctx.stroke();
 
-  // Golden banitsa base
   const grad = ctx.createRadialGradient(cx - 25, cy - 25, 10, cx, cy, r);
   grad.addColorStop(0, '#f7d797');
   grad.addColorStop(0.55, '#df9f44');
@@ -55,34 +79,15 @@ function drawMiniBanitsa(ctx, cx, cy, r) {
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fillStyle = grad;
   ctx.fill();
-
-  // Spiral phyllo rings
-  ctx.strokeStyle = 'rgba(126, 67, 18, 0.45)';
-  ctx.lineWidth = 4;
-  [28, 52, 76, 98].forEach((ring) => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, ring, 0, Math.PI * 2);
-    ctx.stroke();
-  });
-
-  // Slice lines (8 slices)
-  ctx.strokeStyle = 'rgba(110, 56, 14, 0.55)';
-  ctx.lineWidth = 3;
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-    ctx.stroke();
-  }
   ctx.restore();
 }
 
 export async function generateShareCard(fortune) {
-  // Wait for web fonts so Cyrillic display & handwritten fonts render nicely
-  if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
-  }
+  // Wait for web fonts & banitsa artwork
+  const [, banitsaImg] = await Promise.all([
+    document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
+    loadImage('./images/banitsa-tray.jpg'),
+  ]);
 
   const W = 1080;
   const H = 1920;
@@ -121,17 +126,55 @@ export async function generateShareCard(fortune) {
   ctx.stroke();
 
   // 2. Top banitsa emblem
-  drawMiniBanitsa(ctx, W / 2, 290, 112);
+  drawMiniBanitsa(ctx, W / 2, 290, 118, banitsaImg);
 
-  // 3. Title
+  // 3. Title (matches hero style: "Баница с НЕкъсмети" + festive year badge, with generous frame margins)
   ctx.textAlign = 'center';
   ctx.fillStyle = '#2d5a3d';
   ctx.font = '600 32px Rubik, sans-serif';
-  ctx.fillText('🌿  НОВОГОДИШНА ТРАДИЦИЯ С ОБРАТЕН ЗНАК  🌿', W / 2, 485);
+  ctx.fillText('🌿  ЛЮБИМАТА ВИ НОВОГОДИШНА НЕТРАДИЦИЯ  🌿', W / 2, 482);
+
+  const titleFont = '800 64px "Playfair Display", Georgia, serif';
+  ctx.font = titleFont;
+  const part1 = 'Баница с ';
+  const part2 = 'НЕ';
+  const part3 = 'късмети';
+  const w1 = ctx.measureText(part1).width;
+  const w2 = ctx.measureText(part2).width;
+  const w3 = ctx.measureText(part3).width;
+  const badgeGap = 20;
+  const badgeW = 132;
+  const badgeH = 58;
+  const totalTitleW = w1 + w2 + w3 + badgeGap + badgeW;
+
+  let curX = (W - totalTitleW) / 2;
+  const titleY = 576;
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#3a2318';
+  ctx.fillText(part1, curX, titleY);
+  curX += w1;
+
+  ctx.fillStyle = '#9e3b28';
+  ctx.fillText(part2, curX, titleY);
+  curX += w2;
 
   ctx.fillStyle = '#3a2318';
-  ctx.font = '800 76px "Playfair Display", Georgia, serif';
-  ctx.fillText(`Баница с НЕкъсмети ${CONFIG.targetYear}`, W / 2, 578);
+  ctx.fillText(part3, curX, titleY);
+  curX += w3 + badgeGap;
+
+  // Tilted festive red year badge (matches hero-year on the page)
+  ctx.save();
+  ctx.translate(curX + badgeW / 2, titleY - 22);
+  ctx.rotate(0.05);
+  drawRoundedRect(ctx, -badgeW / 2, -badgeH / 2, badgeW, badgeH, 16);
+  ctx.fillStyle = '#9e3b28';
+  ctx.fill();
+  ctx.fillStyle = '#fff8ec';
+  ctx.font = '700 36px Rubik, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(String(CONFIG.targetYear), 0, 13);
+  ctx.restore();
 
   // 4. Central folded paper fortune slip
   const cardX = 104;
@@ -169,27 +212,21 @@ export async function generateShareCard(fortune) {
   ctx.lineTo(cardX + cardW - 44, cardY + cardH / 2);
   ctx.stroke();
 
-  // Tilted red "НЕКЪСМЕТ" rubber stamp
+  // Centered combined "МОЯТ НЕКЪСМЕТ" rubber stamp
   ctx.save();
-  ctx.translate(cardX + cardW - 185, cardY + 110);
-  ctx.rotate(0.11);
-  drawRoundedRect(ctx, -125, -34, 250, 66, 12);
+  ctx.translate(W / 2, cardY + 102);
+  ctx.rotate(-0.03);
+  drawRoundedRect(ctx, -195, -34, 390, 68, 14);
   ctx.lineWidth = 5;
   ctx.strokeStyle = '#9e3b28';
   ctx.stroke();
   ctx.fillStyle = '#9e3b28';
   ctx.font = '800 32px Rubik, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('НЕКЪСМЕТ', 0, 11);
+  ctx.fillText('МОЯТ НЕКЪСМЕТ', 0, 11);
   ctx.restore();
 
-  // Slip label
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#705344';
-  ctx.font = '600 30px Rubik, sans-serif';
-  ctx.fillText('МОЯТ НЕКЪСМЕТ:', cardX + 64, cardY + 115);
-
-  // Fortune text (auto-sized & wrapped)
+  // Fortune text (auto-sized, wrapped & centered in the space below the stamp)
   const textLen = fortune.text.length;
   const fontSize = textLen > 140 ? 54 : textLen > 90 ? 64 : 74;
   const lineHeight = Math.round(fontSize * 1.32);
@@ -200,8 +237,13 @@ export async function generateShareCard(fortune) {
 
   const lines = wrapText(ctx, `„${fortune.text}“`, cardW - 140);
   const totalTextHeight = lines.length * lineHeight;
-  let textStartY = cardY + (cardH - totalTextHeight) / 2 + fontSize * 0.72;
-  if (fortune.author) textStartY -= 26;
+  const bodyTop = cardY + 188;
+  const bodyBottom = cardY + cardH - (fortune.author ? 112 : 56);
+  const bodyHeight = bodyBottom - bodyTop;
+  const textStartY = Math.max(
+    bodyTop + fontSize * 0.85,
+    bodyTop + (bodyHeight - totalTextHeight) / 2 + fontSize * 0.72
+  );
 
   lines.forEach((line, idx) => {
     ctx.fillText(line, W / 2, textStartY + idx * lineHeight);
