@@ -1,12 +1,12 @@
 /**
  * Main application controller for "Баница с НЕкъсмети".
  */
-import { CONFIG } from './config.js';
-import { BanitsaTray } from './banitsa.js';
-import { MidnightGate } from './gate.js';
-import { sound } from './sound.js';
-import { generateShareCard } from './share-card.js';
-import { initSubmitForms } from './submit.js';
+import { CONFIG } from './config.js?v=2';
+import { BanitsaTray } from './banitsa.js?v=2';
+import { MidnightGate } from './gate.js?v=2';
+import { sound } from './sound.js?v=2';
+import { generateShareCard } from './share-card.js?v=2';
+import { initSubmitForms } from './submit.js?v=2';
 
 const STORAGE_FIRST_KEY = `nekusmet_first_${CONFIG.targetYear}`;
 const STORAGE_DRAWS_KEY = `nekusmet_draws_${CONFIG.targetYear}`;
