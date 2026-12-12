@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Баница с НЕкъсмети 2027</title>
+  <meta name="description" content="Завърти тавата, дръпни парче баница и виж какъв НЕкъсмет те чака през новата година!" />
+  <meta property="og:title" content="Баница с НЕкъсмети 2027" />
+  <meta property="og:description" content="Хумористичната новогодишна баница — избери си парче или предложи свой некъсмет!" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Decorative subtle snow/sparkle layer -->
+  <div class="bg-ornaments" aria-hidden="true">
+    <span class="ornament o1">❄</span>
+    <span class="ornament o2">✦</span>
+    <span class="ornament o3">❄</span>
+    <span class="ornament o4">✦</span>
+    <span class="ornament o5">❄</span>
+    <span class="ornament o6">✦</span>
+  </div>
+
+  <!-- Top utility header -->
+  <header class="top-bar">
+    <a class="brand-link" href="../" title="Към dtraykov.me">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>dtraykov.me</span>
+    </a>
+
+    <div class="top-actions">
+      <button id="open-submit-modal-btn" class="btn btn-ghost btn-sm hidden" type="button">
+        <span aria-hidden="true">✍️</span>
+        <span>Предложи некъсмет</span>
+      </button>
+      <button id="sound-toggle-btn" class="icon-btn" type="button" aria-label="Включи или изключи звука" aria-pressed="false" title="Звук">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero title -->
+    <section class="hero">
+      <div class="festive-badge">
+        <span aria-hidden="true">🌿</span>
+        <span>Новогодишна традиция с обратен знак</span>
+        <span aria-hidden="true">🌿</span>
+      </div>
+      <h1 class="hero-title">
+        Баница с <span class="highlight-ne">НЕ</span>късмети
+        <span id="hero-year" class="hero-year">2027</span>
+      </h1>
+      <p id="hero-subtitle" class="hero-subtitle">
+        Завърти тавата, дръпни парче и виж каква дребна катастрофа те чака през новата година.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         PRE-MIDNIGHT VIEW ("Баницата се пече!" — visible until Jan 1 00:00 EET)
+         ========================================================= -->
+    <section id="locked-view" class="locked-view hidden" aria-live="polite">
+      <div class="oven-card">
+        <div class="oven-header">
+          <div class="oven-icon-wrap" aria-hidden="true">
+            <span class="steam s1">~</span>
+            <span class="steam s2">~</span>
+            <span class="steam s3">~</span>
+            <span class="oven-emoji">🥧</span>
+          </div>
+          <h2 class="oven-title">Баницата още се пече!</h2>
+          <p class="oven-desc">
+            Тавата излиза от фурната точно в <strong>00:00 ч. на 1 януари</strong> (българско време).
+            Дотогава можеш да подпъхнеш своите зли пожелания вътре!
+          </p>
+        </div>
+
+        <div class="countdown" role="timer" aria-label="Обратно броене до Нова година">
+          <div class="countdown-box">
+            <span id="cd-days" class="cd-num">00</span>
+            <span class="cd-label">Дни</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="countdown-box">
+            <span id="cd-hours" class="cd-num">00</span>
+            <span class="cd-label">Часа</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="countdown-box">
+            <span id="cd-minutes" class="cd-num">00</span>
+            <span class="cd-label">Минути</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="countdown-box">
+            <span id="cd-seconds" class="cd-num">00</span>
+            <span class="cd-label">Секунди</span>
+          </div>
+        </div>
+
+        <div class="oven-count-pill">
+          <span aria-hidden="true">🔥</span>
+          <span>Вече има <strong id="oven-fortune-count">…</strong> некъсмета във фурната — добави и твоя!</span>
+        </div>
+      </div>
+
+      <!-- Inline suggestion form before midnight -->
+      <div class="card submit-inline-card">
+        <h3 class="card-title">✍️ Подпъхни НЕкъсмет в баницата</h3>
+        <p class="card-hint">
+          Всяко предложение минава през бързо одобрение, преди да влезе в тавата за полунощ.
+        </p>
+        <form id="inline-submit-form" class="submit-form" novalidate>
+          <!-- Honeypot field for bots -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="inline-website">Уебсайт</label>
+            <input type="text" id="inline-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label for="inline-fortune-text">Твоят некъсмет <span class="req">*</span></label>
+            <textarea
+              id="inline-fortune-text"
+              name="text"
+              rows="3"
+              maxlength="220"
+              placeholder="Напр.: Ще ти падне филийката с лютеница винаги с намазаното надолу..."
+              required
+            ></textarea>
+            <div class="field-meta">
+              <span class="field-tip">Между 10 и 220 символа</span>
+              <span class="char-counter" data-for="inline-fortune-text">0 / 220</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="inline-fortune-author">Предложено от <span class="opt">(по желание)</span></label>
+            <input
+              type="text"
+              id="inline-fortune-author"
+              name="author"
+              maxlength="40"
+              placeholder="Твоето име или прякор (остави празно за анонимно)"
+            />
+          </div>
+
+          <div class="form-feedback hidden" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">
+            <span>Изпрати в баницата</span>
+            <span aria-hidden="true">🥐</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         UNLOCKED VIEW (Interactive Banitsa Tray — after midnight)
+         ========================================================= -->
+    <section id="unlocked-view" class="unlocked-view hidden">
+      <!-- Returning user saved-fortune banner -->
+      <div id="saved-fortune-banner" class="saved-banner hidden">
+        <div class="saved-banner-content">
+          <span class="saved-stamp">Твоят НЕкъсмет</span>
+          <p id="saved-fortune-preview" class="saved-preview-text"></p>
+        </div>
+        <div class="saved-banner-actions">
+          <button id="view-saved-btn" class="btn btn-secondary btn-sm" type="button">Отвори</button>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Banitsa Tray -->
+      <div class="tray-stage">
+        <div class="tray-wrapper">
+          <div id="banitsa-container" class="banitsa-container" aria-label="Интерактивна тава с баница"></div>
+          <div class="tray-pointer" aria-hidden="true" title="Парчето пред теб">
+            <span class="pointer-arrow">▲</span>
+            <span class="pointer-label">Пред теб</span>
+          </div>
+        </div>
+
+        <div class="tray-controls">
+          <button id="spin-tray-btn" class="btn btn-primary btn-lg" type="button">
+            <span class="btn-spin-icon" aria-hidden="true">🔄</span>
+            <span>Завърти тавата</span>
+          </button>
+          <p class="tray-hint">…или кликни директно върху парчето, което ти намига</p>
+        </div>
+      </div>
+
+      <!-- Bottom CTA to suggest a new fortune -->
+      <div class="suggest-strip">
+        <p>Имаш още по-коварна идея за некъсмет?</p>
+        <button id="bottom-submit-btn" class="btn btn-outline" type="button">
+          ✍️ Предложи свой некъсмет
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Направено с щипка ирония и домашни кори ·
+      <span id="footer-count">30</span> некъсмета в тавата
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       FORTUNE REVEAL MODAL (Unfolding paper slip)
+       ========================================================= -->
+  <div id="fortune-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fortune-modal-title">
+    <div class="modal-dialog fortune-dialog">
+      <button class="modal-close" type="button" data-close-modal="fortune-modal" aria-label="Затвори">✕</button>
+
+      <!-- Playful tease banner for 2nd+ draws -->
+      <div id="tease-banner" class="tease-banner hidden">
+        <span aria-hidden="true">😏</span>
+        <span id="tease-text"></span>
+      </div>
+
+      <!-- Folded Paper Slip -->
+      <div id="paper-slip" class="paper-slip">
+        <div class="slip-crease" aria-hidden="true"></div>
+        <div class="slip-header">
+          <span class="slip-twig" aria-hidden="true">🌿</span>
+          <h2 id="fortune-modal-title" class="slip-title">Твоят НЕкъсмет за <span class="slip-year">2027</span></h2>
+          <span class="anti-stamp" aria-hidden="true">НЕКЪСМЕТ</span>
+        </div>
+
+        <blockquote id="fortune-text" class="fortune-text"></blockquote>
+        <p id="fortune-author" class="fortune-author hidden"></p>
+      </div>
+
+      <div class="fortune-actions">
+        <button id="share-card-btn" class="btn btn-primary" type="button">
+          <span aria-hidden="true">📸</span>
+          <span>Сподели картичка</span>
+        </button>
+        <button id="copy-fortune-btn" class="btn btn-secondary" type="button">
+          <span aria-hidden="true">📋</span>
+          <span>Копирай</span>
+        </button>
+        <button id="sneak-another-btn" class="btn btn-ghost" type="button">
+          <span aria-hidden="true">🥧</span>
+          <span>Открадни друго парче</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHARE CARD PREVIEW MODAL (1080x1920 Canvas PNG)
+       ========================================================= -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-dialog share-dialog">
+      <button class="modal-close" type="button" data-close-modal="share-modal" aria-label="Затвори">✕</button>
+      <h2 id="share-modal-title" class="modal-heading">Готово за Viber / Story!</h2>
+
+      <div class="share-preview-frame">
+        <img id="share-card-img" alt="Картичка с твоя некъсмет" />
+      </div>
+
+      <div class="share-actions">
+        <button id="native-share-btn" class="btn btn-primary hidden" type="button">
+          <span aria-hidden="true">📤</span>
+          <span>Сподели директно</span>
+        </button>
+        <button id="download-card-btn" class="btn btn-primary" type="button">
+          <span aria-hidden="true">⬇️</span>
+          <span>Изтегли PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SUGGESTION MODAL (Used after midnight)
+       ========================================================= -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-dialog submit-dialog">
+      <button class="modal-close" type="button" data-close-modal="submit-modal" aria-label="Затвори">✕</button>
+      <h2 id="submit-modal-title" class="modal-heading">✍️ Предложи НЕкъсмет</h2>
+      <p class="modal-subtext">След одобрение ще бъде добавен в баницата за всички!</p>
+
+      <form id="modal-submit-form" class="submit-form" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="modal-website">Уебсайт</label>
+          <input type="text" id="modal-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label for="modal-fortune-text">Твоят некъсмет <span class="req">*</span></label>
+          <textarea
+            id="modal-fortune-text"
+            name="text"
+            rows="3"
+            maxlength="220"
+            placeholder="Напр.: Всичките ти пратки ще пристигат точно 5 минути след като излезеш..."
+            required
+          ></textarea>
+          <div class="field-meta">
+            <span class="field-tip">Между 10 и 220 символа</span>
+            <span class="char-counter" data-for="modal-fortune-text">0 / 220</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="modal-fortune-author">Предложено от <span class="opt">(по желание)</span></label>
+          <input
+            type="text"
+            id="modal-fortune-author"
+            name="author"
+            maxlength="40"
+            placeholder="Твоето име или прякор"
+          />
+        </div>
+
+        <div class="form-feedback hidden" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <span>Изпрати предложението</span>
+          <span aria-hidden="true">🥐</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OWNER PREVIEW BAR (Visible only with ?preview=tava or localhost)
+       ========================================================= -->
+  <aside id="preview-bar" class="preview-bar hidden" aria-label="Контроли за преглед">
+    <span class="preview-pill">🔧 Преглед</span>
+    <button id="preview-locked-btn" class="preview-btn" type="button">Фурна (преди 00:00)</button>
+    <button id="preview-unlocked-btn" class="preview-btn" type="button">Тава (след 00:00)</button>
+    <button id="preview-countdown-btn" class="preview-btn" type="button" title="Тест на автоматичното отваряне в полунощ">⏱ 3s тест</button>
+    <button id="preview-hide-btn" class="preview-close" type="button" aria-label="Скрий лентата">✕</button>
+  </aside>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

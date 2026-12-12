@@ -1,0 +1,79 @@
+name: Approve Nekusmet Submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  approve:
+    if: >-
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'nekusmet-submission') &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Parse issue and append to fortunes.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          FORTUNES_FILE: nekusmeti/data/fortunes.json
+        run: node .github/scripts/approve-nekusmet.mjs
+
+      - name: Commit and push updated fortunes.json
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet nekusmeti/data/fortunes.json; then
+            echo "No changes to commit (duplicate or already added)."
+          else
+            git add nekusmeti/data/fortunes.json
+            git commit -m "chore(nekusmeti): approve fortune from issue #${ISSUE_NUMBER}"
+            git push
+          fi
+
+      - name: Comment and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number,
+              body: '🥧 Одобрено и добавено в баницата! GitHub Pages ще обнови сайта до минутка.'
+            });
+
+            // Remove "pending" label if present
+            try {
+              await github.rest.issues.removeLabel({
+                owner,
+                repo,
+                issue_number,
+                name: 'pending'
+              });
+            } catch (_) {}
+
+            await github.rest.issues.update({
+              owner,
+              repo,
+              issue_number,
+              state: 'closed',
+              state_reason: 'completed'
+            });
