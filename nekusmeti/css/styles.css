@@ -245,10 +245,10 @@ body {
 }
 
 .hero-subtitle {
-  max-width: 540px;
+  max-width: 740px;
   margin: 0 auto;
   color: var(--ink-muted);
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 
 /* Buttons */
