@@ -470,8 +470,9 @@ body {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  margin: 0 0 6px;
+  font-size: clamp(1.22rem, 5vw, 1.45rem);
+  line-height: 1.28;
+  margin: 0 0 8px;
 }
 
 .card-hint {
@@ -1087,13 +1088,37 @@ body {
 
 /* Responsive tweaks */
 @media (max-width: 540px) {
+  .countdown {
+    gap: 5px;
+    width: 100%;
+  }
+
   .countdown-box {
-    min-width: 58px;
-    padding: 10px 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 82px;
+    padding: 10px 4px;
+    border-radius: 12px;
+  }
+
+  .cd-num {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .cd-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
   }
 
   .cd-sep {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+  }
+
+  .oven-count-pill {
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    text-align: left;
   }
 
   .oven-card,
